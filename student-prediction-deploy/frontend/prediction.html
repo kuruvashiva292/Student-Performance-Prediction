@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predict Performance | Student Prediction Project</title>
+  <meta name="application-name" content="Student Prediction Project" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <script src="js/auth.js"></script>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark si-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand si-brand" href="index.html">
+        <span class="si-brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+        <span>Student Prediction Project</span>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-lg-1 my-2 my-lg-0">
+          <li class="nav-item">
+            <a class="nav-link si-nav-link" href="index.html">
+              <i class="bi bi-house-door"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link si-nav-link active" href="prediction.html">
+              <i class="bi bi-sliders2-vertical"></i> Predict
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link si-nav-link" href="dashboard.html">
+              <i class="bi bi-graph-up"></i> Analytics
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link si-nav-link" href="about.html">
+              <i class="bi bi-info-circle"></i> About
+            </a>
+          </li>
+        </ul>
+
+        <button id="apiStatusPill" type="button" class="si-status-pill" title="Click to re-check Flask API status">
+          <span class="si-status-dot"></span>
+          <span data-status-text>Checking API...</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="py-4 py-lg-5">
+    <div class="container">
+      <div id="globalHealthBanner" class="mb-4"></div>
+
+      <!-- Page Header -->
+      <div class="si-page-header mb-4 si-fade-in">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-8">
+            <span class="si-hero-badge mb-2"><i class="bi bi-cpu"></i> Live Flask ML Inference</span>
+            <h1 class="h2 fw-bold mb-2">Student Performance Prediction</h1>
+            <p class="mb-0 text-white-50">
+              Enter the student's academic and lifestyle metrics below. Data is sent directly to your Flask <code>/predict</code> API to compute a real Random Forest score.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3" style="background: rgba(255,255,255,0.1);">
+              <i class="bi bi-lightning-fill text-info"></i>
+              <span class="small text-white">Session Predictions: <strong class="tabular-nums" data-si-session-count>0</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 align-items-start">
+        <!-- Left Column: Student Input Form -->
+        <div class="col-lg-6">
+          <div class="si-card p-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold mb-1" style="color: var(--si-navy-900);">Student Input Parameters</h2>
+                <p class="small text-secondary mb-0">All five fields are required within valid limits.</p>
+              </div>
+              <div class="dropdown">
+                <button class="btn btn-sm btn-si-outline dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="bi bi-magic me-1"></i>Load Input Preset
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                  <li><button class="dropdown-item" type="button" data-preset="high"><i class="bi bi-award text-success me-2"></i>Strong Performer Inputs</button></li>
+                  <li><button class="dropdown-item" type="button" data-preset="average"><i class="bi bi-bar-chart text-warning me-2"></i>Average Profile Inputs</button></li>
+                  <li><button class="dropdown-item" type="button" data-preset="low"><i class="bi bi-exclamation-circle text-danger me-2"></i>At-Risk Profile Inputs</button></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- API / Form Error Alert -->
+            <div id="predictionErrorAlert" class="d-none mb-3"></div>
+
+            <form id="predictionForm" novalidate>
+              <div class="d-flex flex-column gap-3">
+                <!-- Attendance -->
+                <div class="si-input-group" data-field-wrapper="attendance">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label for="attendance" class="form-label fw-semibold mb-0">
+                      <i class="bi bi-calendar-check me-2" style="color: var(--si-teal-600);"></i>Attendance Percentage
+                    </label>
+                    <span class="badge text-bg-light border text-secondary">0 – 100%</span>
+                  </div>
+                  <div class="row g-2 align-items-center">
+                    <div class="col-7 col-sm-8">
+                      <input type="range" class="form-range si-range" id="attendanceRange" min="0" max="100" step="0.5" value="85" aria-label="Attendance percentage slider" />
+                    </div>
+                    <div class="col-5 col-sm-4">
+                      <div class="input-group input-group-sm">
+                        <input type="number" class="form-control fw-semibold tabular-nums" id="attendance" name="attendance" min="0" max="100" step="0.1" value="85" required />
+                        <span class="input-group-text">%</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="invalid-feedback d-block d-none" id="attendanceError"></div>
+                </div>
+
+                <!-- Study Hours -->
+                <div class="si-input-group" data-field-wrapper="study_hours">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label for="study_hours" class="form-label fw-semibold mb-0">
+                      <i class="bi bi-book me-2" style="color: var(--si-teal-600);"></i>Daily Study Hours
+                    </label>
+                    <span class="badge text-bg-light border text-secondary">0 – 24 hrs/day</span>
+                  </div>
+                  <div class="row g-2 align-items-center">
+                    <div class="col-7 col-sm-8">
+                      <input type="range" class="form-range si-range" id="study_hoursRange" min="0" max="24" step="0.5" value="5" aria-label="Daily study hours slider" />
+                    </div>
+                    <div class="col-5 col-sm-4">
+                      <div class="input-group input-group-sm">
+                        <input type="number" class="form-control fw-semibold tabular-nums" id="study_hours" name="study_hours" min="0" max="24" step="0.1" value="5" required />
+                        <span class="input-group-text">hrs</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="invalid-feedback d-block d-none" id="study_hoursError"></div>
+                </div>
+
+                <!-- Previous Exam Score -->
+                <div class="si-input-group" data-field-wrapper="previous_score">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label for="previous_score" class="form-label fw-semibold mb-0">
+                      <i class="bi bi-journal-text me-2" style="color: var(--si-teal-600);"></i>Previous Exam Score
+                    </label>
+                    <span class="badge text-bg-light border text-secondary">0 – 100 pts</span>
+                  </div>
+                  <div class="row g-2 align-items-center">
+                    <div class="col-7 col-sm-8">
+                      <input type="range" class="form-range si-range" id="previous_scoreRange" min="0" max="100" step="0.5" value="75" aria-label="Previous exam score slider" />
+                    </div>
+                    <div class="col-5 col-sm-4">
+                      <div class="input-group input-group-sm">
+                        <input type="number" class="form-control fw-semibold tabular-nums" id="previous_score" name="previous_score" min="0" max="100" step="0.1" value="75" required />
+                        <span class="input-group-text">pts</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="invalid-feedback d-block d-none" id="previous_scoreError"></div>
+                </div>
+
+                <!-- Assignment Score -->
+                <div class="si-input-group" data-field-wrapper="assignment_score">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label for="assignment_score" class="form-label fw-semibold mb-0">
+                      <i class="bi bi-clipboard-check me-2" style="color: var(--si-teal-600);"></i>Assignment Score
+                    </label>
+                    <span class="badge text-bg-light border text-secondary">0 – 100 pts</span>
+                  </div>
+                  <div class="row g-2 align-items-center">
+                    <div class="col-7 col-sm-8">
+                      <input type="range" class="form-range si-range" id="assignment_scoreRange" min="0" max="100" step="0.5" value="80" aria-label="Assignment score slider" />
+                    </div>
+                    <div class="col-5 col-sm-4">
+                      <div class="input-group input-group-sm">
+                        <input type="number" class="form-control fw-semibold tabular-nums" id="assignment_score" name="assignment_score" min="0" max="100" step="0.1" value="80" required />
+                        <span class="input-group-text">pts</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="invalid-feedback d-block d-none" id="assignment_scoreError"></div>
+                </div>
+
+                <!-- Daily Sleep Hours -->
+                <div class="si-input-group" data-field-wrapper="sleep_hours">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label for="sleep_hours" class="form-label fw-semibold mb-0">
+                      <i class="bi bi-moon-stars me-2" style="color: var(--si-teal-600);"></i>Daily Sleep Hours
+                    </label>
+                    <span class="badge text-bg-light border text-secondary">0 – 24 hrs/day</span>
+                  </div>
+                  <div class="row g-2 align-items-center">
+                    <div class="col-7 col-sm-8">
+                      <input type="range" class="form-range si-range" id="sleep_hoursRange" min="0" max="24" step="0.5" value="7.5" aria-label="Daily sleep hours slider" />
+                    </div>
+                    <div class="col-5 col-sm-4">
+                      <div class="input-group input-group-sm">
+                        <input type="number" class="form-control fw-semibold tabular-nums" id="sleep_hours" name="sleep_hours" min="0" max="24" step="0.1" value="7.5" required />
+                        <span class="input-group-text">hrs</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="invalid-feedback d-block d-none" id="sleep_hoursError"></div>
+                </div>
+              </div>
+
+              <!-- Submit / Reset Buttons -->
+              <div class="d-flex flex-wrap gap-2 mt-4">
+                <button type="submit" id="predictBtn" class="btn btn-si-primary flex-grow-1 py-2">
+                  <span id="predictBtnIdle">
+                    <i class="bi bi-cpu-fill me-2"></i>Predict Performance
+                  </span>
+                  <span id="predictBtnLoading" class="d-none">
+                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                    Running ML Prediction...
+                  </span>
+                </button>
+                <button type="button" id="resetFormBtn" class="btn btn-si-outline px-3">
+                  <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right Column: Prediction Results -->
+        <div class="col-lg-6">
+          <!-- Placeholder before first prediction on this screen -->
+          <div id="resultPlaceholder" class="si-card p-4 p-md-5 text-center">
+            <div class="si-stat-icon si-icon-teal mx-auto mb-3" style="width: 64px; height: 64px; font-size: 1.75rem;">
+              <i class="bi bi-graph-up-arrow"></i>
+            </div>
+            <h2 class="h5 fw-bold mb-2" style="color: var(--si-navy-900);">Ready for ML Prediction</h2>
+            <p class="text-secondary small mb-4 mx-auto" style="max-width: 420px;">
+              Adjust the student's metrics on the left and click <strong>Predict Performance</strong>. Your Flask backend will return the real estimated final score, performance category, and tailored study recommendations.
+            </p>
+            <div class="row g-2 text-start small">
+              <div class="col-sm-4">
+                <div class="p-2 rounded-3 border bg-light">
+                  <span class="fw-bold d-block" style="color: var(--si-teal-700);">High</span>
+                  <span class="text-muted">Score &ge; 75</span>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="p-2 rounded-3 border bg-light">
+                  <span class="fw-bold d-block" style="color: var(--si-avg);">Average</span>
+                  <span class="text-muted">50 &le; Score &lt; 75</span>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="p-2 rounded-3 border bg-light">
+                  <span class="fw-bold d-block" style="color: var(--si-low);">Needs Improvement</span>
+                  <span class="text-muted">Score &lt; 50</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Result Card (populated strictly from Flask API response) -->
+          <div id="resultCard" class="si-card p-4 d-none si-fade-in">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-3 border-bottom">
+              <div>
+                <span class="text-uppercase small fw-bold text-muted" style="letter-spacing: 0.05em;">Prediction Result</span>
+                <h2 class="h5 fw-bold mb-0" style="color: var(--si-navy-900);">Estimated Final Score</h2>
+              </div>
+              <div id="resultBadgeWrap"></div>
+            </div>
+
+            <!-- Score & Animated Progress Bar -->
+            <div class="p-3 rounded-4 bg-light border mb-4">
+              <div class="d-flex align-items-baseline justify-content-between mb-2">
+                <div>
+                  <span id="resultScoreValue" class="si-score-value tabular-nums">--</span>
+                  <span class="fs-5 fw-semibold text-muted ms-1">/ 100</span>
+                </div>
+                <span id="resultTierNote" class="small text-secondary text-end"></span>
+              </div>
+
+              <div class="si-progress-track mb-2" role="progressbar" aria-label="Predicted score progress" aria-valuemin="0" aria-valuemax="100">
+                <div id="resultProgressBar" class="si-progress-fill"></div>
+              </div>
+              <div class="d-flex justify-content-between small text-muted tabular-nums">
+                <span>0</span>
+                <span>50 (Average)</span>
+                <span>75 (High)</span>
+                <span>100</span>
+              </div>
+            </div>
+
+            <!-- Submitted Inputs Snapshot -->
+            <div class="mb-4">
+              <h3 class="h6 fw-bold mb-2" style="color: var(--si-navy-900);">Submitted Student Metrics</h3>
+              <div id="resultInputsSummary" class="row g-2"></div>
+            </div>
+
+            <!-- Personalized Study Suggestions -->
+            <div class="mb-4">
+              <h3 class="h6 fw-bold mb-2" style="color: var(--si-navy-900);">
+                <i class="bi bi-lightbulb-fill text-warning me-1"></i>Personalized Study Suggestions
+              </h3>
+              <div id="resultSuggestions" class="d-flex flex-column gap-2"></div>
+            </div>
+
+            <!-- Disclaimer from Flask -->
+            <div class="alert alert-light border d-flex align-items-start gap-2 small mb-3" role="note">
+              <i class="bi bi-shield-check text-primary fs-5 mt-1"></i>
+              <div>
+                <strong class="d-block text-dark">Prediction Disclaimer</strong>
+                <span id="resultDisclaimer" class="text-secondary">This is an estimate, not a guaranteed result.</span>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <a href="dashboard.html" class="btn btn-si-navy flex-grow-1">
+                <i class="bi bi-graph-up me-2"></i>View Full Analytics Dashboard
+              </a>
+              <button type="button" id="predictAnotherBtn" class="btn btn-si-outline">
+                <i class="bi bi-sliders me-1"></i>Adjust Inputs
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="si-footer py-4 mt-auto">
+    <div class="container">
+      <div class="row align-items-center gy-2">
+        <div class="col-md-6">
+          <span class="fw-bold text-white">Student Prediction Project</span> · <a href="https://studentpredictionproject.com">studentpredictionproject.com</a>
+        </div>
+        <div class="col-md-6 text-md-end small">
+          <span>Predictions are ML estimates for educational guidance only.</span>
+          <span class="mx-2">|</span>
+          <a href="dashboard.html">Analytics Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/prediction.js"></script>
+</body>
+</html>

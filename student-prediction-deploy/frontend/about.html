@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Project | Student Prediction Project</title>
+  <meta name="application-name" content="Student Prediction Project" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <script src="js/auth.js"></script>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark si-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand si-brand" href="index.html">
+        <span class="si-brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+        <span>Student Prediction Project</span>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-lg-1 my-2 my-lg-0">
+          <li class="nav-item">
+            <a class="nav-link si-nav-link" href="index.html">
+              <i class="bi bi-house-door"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link si-nav-link" href="prediction.html">
+              <i class="bi bi-sliders2-vertical"></i> Predict
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link si-nav-link" href="dashboard.html">
+              <i class="bi bi-graph-up"></i> Analytics
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link si-nav-link active" href="about.html">
+              <i class="bi bi-info-circle"></i> About
+            </a>
+          </li>
+        </ul>
+
+        <button id="apiStatusPill" type="button" class="si-status-pill" title="Click to re-check Flask API status">
+          <span class="si-status-dot"></span>
+          <span data-status-text>Checking API...</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="py-4 py-lg-5">
+    <div class="container">
+      <div id="globalHealthBanner" class="mb-4"></div>
+
+      <!-- Page Header -->
+      <div class="si-page-header mb-4 si-fade-in">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-8">
+            <span class="si-hero-badge mb-2"><i class="bi bi-book-half"></i> Project Architecture &amp; Methodology</span>
+            <h1 class="h2 fw-bold mb-2">About Student Prediction Project</h1>
+            <p class="mb-0 text-white-50">
+              Understand how Machine Learning, Scikit-learn's Random Forest Regressor, and the Flask REST API work together to estimate student performance.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="prediction.html" class="btn btn-si-primary">
+              <i class="bi bi-stars me-1"></i>Try Live Prediction
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Explanations -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="si-card p-4 h-100">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="si-stat-icon si-icon-navy"><i class="bi bi-mortarboard"></i></span>
+              <h2 class="h5 fw-bold mb-0">Student Performance Prediction</h2>
+            </div>
+            <p class="text-secondary mb-3">
+              Student Performance Prediction uses quantitative academic and behavioral indicators—such as attendance consistency, daily study hours, past exam outcomes, assignment averages, and sleep patterns—to estimate a student's expected final exam score (0–100).
+            </p>
+            <p class="text-secondary mb-0">
+              Instead of waiting until final grading, educators and students can use these estimates as <strong>early decision-support signals</strong> to identify strengths, flag potential academic risks early, and adjust study habits proactively.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="si-card p-4 h-100">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="si-stat-icon si-icon-teal"><i class="bi bi-cpu"></i></span>
+              <h2 class="h5 fw-bold mb-0">Machine Learning &amp; Random Forest Regressor</h2>
+            </div>
+            <p class="text-secondary mb-3">
+              This project uses <strong>supervised regression</strong> in Machine Learning, where an algorithm learns patterns mapping numerical student inputs to a continuous target variable (<code>final_score</code>).
+            </p>
+            <p class="text-secondary mb-0">
+              Specifically, the backend trains a Scikit-learn <code>RandomForestRegressor</code> (configured with <code>n_estimators=200</code> trees and <code>min_samples_leaf=2</code>). A Random Forest builds an ensemble of 200 diverse decision trees on random data subsets and averages their outputs—capturing non-linear interactions while reducing overfitting compared to a single decision tree.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- How Input Features Help -->
+      <section class="si-card p-4 mb-4">
+        <div class="mb-3">
+          <h2 class="h5 fw-bold mb-1" style="color: var(--si-navy-900);">
+            <i class="bi bi-diagram-3 me-2" style="color: var(--si-teal-600);"></i>How Input Features Help Estimate Final Scores
+          </h2>
+          <p class="small text-secondary mb-0">
+            Each input provides a distinct signal to the trained model (<code>student_model.joblib</code>):
+          </p>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6 col-xl-4">
+            <div class="p-3 rounded-3 bg-light border h-100">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="fw-bold text-dark"><i class="bi bi-calendar-check text-teal me-2" style="color: var(--si-teal-600);"></i>Attendance Percentage</span>
+                <span class="badge text-bg-secondary">0–100%</span>
+              </div>
+              <p class="small text-secondary mb-0">
+                Measures regular participation in classes and labs. Higher attendance correlates with stronger exposure to instructor explanations and exam cues.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-4">
+            <div class="p-3 rounded-3 bg-light border h-100">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="fw-bold text-dark"><i class="bi bi-book text-teal me-2" style="color: var(--si-teal-600);"></i>Daily Study Hours</span>
+                <span class="badge text-bg-secondary">0–24 hrs</span>
+              </div>
+              <p class="small text-secondary mb-0">
+                Reflects independent daily effort outside class. Consistent study hours strengthen problem-solving fluency and long-term retention.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-4">
+            <div class="p-3 rounded-3 bg-light border h-100">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="fw-bold text-dark"><i class="bi bi-journal-text text-teal me-2" style="color: var(--si-teal-600);"></i>Previous Exam Score</span>
+                <span class="badge text-bg-secondary">0–100 pts</span>
+              </div>
+              <p class="small text-secondary mb-0">
+                Captures baseline academic mastery and exam-taking readiness from prior assessments.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-6">
+            <div class="p-3 rounded-3 bg-light border h-100">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="fw-bold text-dark"><i class="bi bi-clipboard-check text-teal me-2" style="color: var(--si-teal-600);"></i>Assignment Score</span>
+                <span class="badge text-bg-secondary">0–100 pts</span>
+              </div>
+              <p class="small text-secondary mb-0">
+                Indicates ongoing coursework mastery, steady engagement across the term, and practical application of concepts.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-xl-6">
+            <div class="p-3 rounded-3 bg-light border h-100">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="fw-bold text-dark"><i class="bi bi-moon-stars text-teal me-2" style="color: var(--si-teal-600);"></i>Daily Sleep Hours</span>
+                <span class="badge text-bg-secondary">0–24 hrs</span>
+              </div>
+              <p class="small text-secondary mb-0">
+                Represents cognitive recovery and rest. Balanced sleep supports memory consolidation, attention span, and test performance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Project Workflow & Tech Stack -->
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="si-card p-4 h-100">
+            <h2 class="h5 fw-bold mb-3" style="color: var(--si-navy-900);">
+              <i class="bi bi-arrow-repeat me-2" style="color: var(--si-teal-600);"></i>Project Workflow
+            </h2>
+            <div class="d-flex flex-column gap-3">
+              <div class="d-flex gap-3">
+                <span class="si-step-num flex-shrink-0">1</span>
+                <div>
+                  <h3 class="h6 fw-bold mb-1">Model Training (<code>train_model.py</code>)</h3>
+                  <p class="small text-secondary mb-0">
+                    Pandas loads <code>students.csv</code>, splits the dataset (80% train / 20% test), trains the Random Forest Regressor, evaluates MAE &amp; R², and serializes the model as <code>student_model.joblib</code> via Joblib.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex gap-3">
+                <span class="si-step-num flex-shrink-0">2</span>
+                <div>
+                  <h3 class="h6 fw-bold mb-1">Backend API Serving (<code>app.py</code>)</h3>
+                  <p class="small text-secondary mb-0">
+                    Flask loads <code>student_model.joblib</code> on startup and exposes <code>GET /health</code> and <code>POST /predict</code>.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex gap-3">
+                <span class="si-step-num flex-shrink-0">3</span>
+                <div>
+                  <h3 class="h6 fw-bold mb-1">Frontend Request &amp; Validation</h3>
+                  <p class="small text-secondary mb-0">
+                    The browser validates all five ranges client-side and sends JSON via JavaScript <code>fetch()</code>. The backend also re-validates inputs and clamps predictions to 0–100.
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex gap-3">
+                <span class="si-step-num flex-shrink-0">4</span>
+                <div>
+                  <h3 class="h6 fw-bold mb-1">Performance Classification &amp; Local Analytics</h3>
+                  <p class="small text-secondary mb-0">
+                    Scores are categorized as <strong>High</strong> (&ge;75), <strong>Average</strong> (50–74.99), or <strong>Needs Improvement</strong> (&lt;50), displayed with study suggestions, and saved in <code>localStorage</code> for Chart.js visualization.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="si-card p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <h2 class="h5 fw-bold mb-3" style="color: var(--si-navy-900);">
+                <i class="bi bi-layers me-2" style="color: var(--si-teal-600);"></i>Technology Stack &amp; API
+              </h2>
+              <div class="mb-3">
+                <div class="small fw-bold text-uppercase text-muted mb-2">Backend (Existing)</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge text-bg-light border text-dark">Python</span>
+                  <span class="badge text-bg-light border text-dark">Flask</span>
+                  <span class="badge text-bg-light border text-dark">Pandas</span>
+                  <span class="badge text-bg-light border text-dark">NumPy</span>
+                  <span class="badge text-bg-light border text-dark">Scikit-learn</span>
+                  <span class="badge text-bg-light border text-dark">Joblib</span>
+                </div>
+              </div>
+              <div class="mb-3">
+                <div class="small fw-bold text-uppercase text-muted mb-2">Frontend</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge text-bg-light border text-dark">HTML5</span>
+                  <span class="badge text-bg-light border text-dark">CSS3</span>
+                  <span class="badge text-bg-light border text-dark">JavaScript (ES6+)</span>
+                  <span class="badge text-bg-light border text-dark">Bootstrap 5</span>
+                  <span class="badge text-bg-light border text-dark">Bootstrap Icons</span>
+                  <span class="badge text-bg-light border text-dark">Chart.js</span>
+                </div>
+              </div>
+              <div class="alert alert-light border small mb-0">
+                <i class="bi bi-info-circle-fill text-primary me-1"></i>
+                <strong>Dataset Note:</strong> <code>students.csv</code> is synthetic demo data included to run the project locally. Predictions should be treated as educational estimates rather than guaranteed academic outcomes.
+              </div>
+            </div>
+
+            <div class="mt-3 pt-3 border-top d-flex gap-2">
+              <a href="prediction.html" class="btn btn-si-primary flex-fill">Predict Now</a>
+              <a href="dashboard.html" class="btn btn-si-outline flex-fill">Analytics</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="si-footer py-4 mt-auto">
+    <div class="container">
+      <div class="row align-items-center gy-2">
+        <div class="col-md-6">
+          <span class="fw-bold text-white">Student Prediction Project</span> · <a href="https://studentpredictionproject.com">studentpredictionproject.com</a>
+        </div>
+        <div class="col-md-6 text-md-end small">
+          <span>Predictions are ML estimates for educational guidance only.</span>
+          <span class="mx-2">|</span>
+          <a href="index.html">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
